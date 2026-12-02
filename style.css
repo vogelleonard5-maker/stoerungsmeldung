@@ -168,3 +168,15 @@ body.dark #tickets tbody tr:hover {
 body.dark #tickets td:nth-child(4) {
   color: #7cc4ae;
 }
+
+#theme-toggle {
+  position: absolute;
+  right: 20px;
+  top: 0px;
+  border-radius: 50px;
+  background-color: black;
+}
+
+body.dark #theme-toggle {
+  background: white;
+}
