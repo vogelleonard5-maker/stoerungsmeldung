@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WLAN-Störung melden</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <button id="theme-toggle">Umschalten</button>
+    <h1>WLAN-Störung melden</h1>
+    <p>Übung: Erfundenen Ort und Fehlertext eingeben. Keine Tickets werden verschickt.</p>
+
+    <form id="ticket-form">
+      <label for="ort">Ort</label>
+      <input list="ortauswahl" id="ort" placeholder="z.B. Berlin" name="ort" required>
+      <datalist id="ortauswahl">
+        <option value="Berlin">
+        <option value="Hamburg">
+      </datalist>
+
+      <label for="room">Raum</label>
+      <input list="raumauswahl" id="room" placeholder="z.B. J 5.1" name="room" required>
+      <datalist id="raumauswahl">
+        <option value="J 4.1">
+        <option value="EK 3.2">
+      </datalist>
+
+      <label for="problem">Was funktioniert nicht?</label>
+      <textarea id="problem" name="problem" placeholder="Beschreibe das Problem z.B. Laptop findet WLAN nicht, Verbindung bricht ständig ab ..." required></textarea>
+      
+      <button type="submit">Meldung lokal erfassen</button>
+    </form>
+
+    <div id="erfolgsBox">
+      <p id="ErfolgsMeldung" aria-live="polite"></p>
+    </div>
+
+    <div id="tickets">
+      <table>
+        <thead>
+          <tr>
+            <th>Ort</th>
+            <th>Raum</th>
+            <th>Problem</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ticket-liste">
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+

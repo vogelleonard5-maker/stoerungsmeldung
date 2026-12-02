@@ -1,0 +1,170 @@
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  color: #172a25;
+  background: #f6f7f4;
+}
+
+main {
+  max-width: 42rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  max-width: 32rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+input,
+textarea,
+button {
+  box-sizing: border-box;
+  font: inherit;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #53675f;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.55rem 0.85rem;
+  background: #164b3c;
+  color: #fff;
+  border: 1px solid #164b3c;
+}
+
+:focus-visible {
+  outline: 3px solid #225fbb;
+  outline-offset: 3px;
+}
+
+#ticket-result:not(:empty) {
+  max-width: 32rem;
+  padding: 0.75rem;
+  border-left: 4px solid #164b3c;
+  background: #e7f0e9;
+  overflow-wrap: anywhere;
+}
+
+#erfolgsBox {
+  display: none;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  margin-top: 20px;
+  border-radius: 5px;
+  max-width: 32rem;
+  padding-left: 10px; 
+}
+
+/* --- Dark Mode Grundfarben (body.dark) --- */
+body {
+  transition: 0.3s;
+}
+
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+
+body.dark input,
+body.dark textarea {
+  background: #1c2421;
+  color: #eee;
+  border-color: #3d4d46;
+}
+
+#tickets {
+  margin-top: 2rem;
+  overflow-x: auto; /* Horizontales Scrollen auf schmalen Bildschirmen */
+  max-width: 32rem;
+}
+
+#tickets table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #53675f;
+  background: #fff;
+  color: #172a25;
+  text-align: left;
+}
+
+#tickets thead {
+  background: #164b3c;
+  color: #fff;
+}
+
+#tickets th,
+#tickets td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #53675f;
+  vertical-align: top;
+}
+
+#tickets th {
+  font-weight: 700;
+}
+
+/* Abwechselnde Zeilenfarbe in deinem hellen Grünton (#e7f0e9) */
+#tickets tbody tr:nth-child(even) {
+  background: #e7f0e9;
+}
+
+#tickets tbody tr:hover {
+  background: #d8e7dc;
+}
+
+/* Problem-Text bricht sauber um, auch bei langen Wörtern ohne Leerzeichen */
+#tickets td:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+
+/* Status-Spalte leicht hervorheben */
+#tickets td:nth-child(4) {
+  font-weight: 700;
+  color: #164b3c;
+  white-space: nowrap;
+}
+
+/* --- Dark Mode Anpassung (body.dark) --- */
+body.dark #tickets table {
+  background: #1c2421;
+  color: #eee;
+  border-color: #53675f;
+}
+
+body.dark #tickets thead {
+  background: #164b3c;
+  color: #fff;
+}
+
+body.dark #tickets th,
+body.dark #tickets td {
+  border-color: #3d4d46;
+}
+
+body.dark #tickets tbody tr:nth-child(even) {
+  background: #232d29;
+}
+
+body.dark #tickets tbody tr:hover {
+  background: #2b3833;
+}
+
+body.dark #tickets td:nth-child(4) {
+  color: #7cc4ae;
+}
