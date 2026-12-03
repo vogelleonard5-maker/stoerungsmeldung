@@ -1,3 +1,8 @@
+
+/* =========================
+   GRUNDEINSTELLUNGEN
+========================= */
+
 body {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -43,7 +48,7 @@ textarea {
 }
 
 /* =========================
-   ALLGEMEINE BUTTONS
+   BUTTONS
 ========================= */
 
 button {
@@ -57,15 +62,12 @@ button {
   transition: all 0.25s ease;
 }
 
-/* Fokus */
 :focus-visible {
   outline: 3px solid #6b9b78;
   outline-offset: 3px;
 }
 
-/* =========================
-   ABSENDE-BUTTON
-========================= */
+/* Absende-Button */
 
 #ticket-form button[type="submit"] {
   padding: 12px 22px;
@@ -90,17 +92,31 @@ button {
   transform: scale(0.97);
 }
 
+/* Theme-Button */
+
+#theme-toggle {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  border-radius: 50px;
+  background-color: #164b3c;
+  color: white;
+  padding: 10px 16px;
+  transition: all 0.25s ease;
+}
+
+#theme-toggle:hover {
+  background-color: #568663;
+  transform: scale(1.05);
+}
+
+#theme-toggle:active {
+  transform: scale(0.95);
+}
+
 /* =========================
    ERFOLGSMELDUNG
 ========================= */
-
-#ticket-result:not(:empty) {
-  max-width: 32rem;
-  padding: 0.75rem;
-  border-left: 4px solid #164b3c;
-  background: #e7f0e9;
-  overflow-wrap: anywhere;
-}
 
 #erfolgsBox {
   display: none;
@@ -110,12 +126,9 @@ button {
   margin-top: 20px;
   border-radius: 5px;
   max-width: 32rem;
-<<<<<<< HEAD
-  padding-left: 10px;
-=======
-  padding-left: 10px; 
+  padding: 0.75rem;
   white-space: pre-line;
->>>>>>> origin/main
+  overflow-wrap: anywhere;
 }
 
 /* =========================
@@ -173,30 +186,6 @@ button {
 }
 
 /* =========================
-   THEME-BUTTON
-========================= */
-
-#theme-toggle {
-  position: absolute;
-  right: 20px;
-  top: 0;
-  border-radius: 50px;
-  background-color: #164b3c;
-  color: white;
-  padding: 10px 16px;
-  transition: all 0.25s ease;
-}
-
-#theme-toggle:hover {
-  background-color: #568663;
-  transform: scale(1.05);
-}
-
-#theme-toggle:active {
-  transform: scale(0.95);
-}
-
-/* =========================
    NAVIGATIONSLINKS
 ========================= */
 
@@ -214,7 +203,6 @@ a {
   transition: all 0.25s ease;
 }
 
-/* Hover */
 a:hover {
   background-color: #6b9b78;
   color: white;
@@ -223,9 +211,29 @@ a:hover {
   box-shadow: 0 4px 10px rgba(70, 120, 85, 0.2);
 }
 
-/* Klick */
 a:active {
   transform: scale(0.97);
+}
+
+/* =========================
+   SUPPORT-KONTAKTDATEN
+========================= */
+
+.support-data {
+  margin: 2rem auto;
+  max-width: 42rem;
+  padding: 0 1rem;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.support-title {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.support-data p {
+  margin: 4px 0 0;
 }
 
 /* =========================
@@ -259,14 +267,16 @@ body.dark #theme-toggle:hover {
   background: #cbdccc;
 }
 
-/* Erfolgsmeldung im Dark Mode */
+/* Erfolgsmeldung */
+
 body.dark #erfolgsBox {
   background-color: #293d30;
   color: #b8d9bf;
   border-color: #45634b;
 }
 
-/* Tabelle im Dark Mode */
+/* Tabelle */
+
 body.dark #tickets table {
   background: #1c2421;
   color: #eee;
@@ -295,120 +305,9 @@ body.dark #tickets td:nth-child(4) {
   color: #7cc4ae;
 }
 
-<<<<<<< HEAD
-/* Links im Dark Mode */
+/* Links */
+
 body.dark a {
-=======
-#theme-toggle {
-  position: absolute;
-  right: 20px;
-  top: 0px;
-  border-radius: 50px;
-  background-color: black;
-}
-
-body.dark #theme-toggle {
-  background: white;
-}
-<<<<<<< HEAD
-.support-data {
-  position: absolute;
-  top: 10px;
-  text-align: left;
-  line-height: 1.5;
-}
-.support-title {
-  text-decoration: underline;
-}
-.support-data p {
-  margin: 4px 0 0 0;
-=======
-
-a {
-   display: inline-block;
-  margin-top: 20px;
-  padding: 12px 22px;
-  background-color: #2563eb;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 15px;
-  transition: background-color 0.3s, transform 0.2s;
-}
-
-a:hover {
-  background-color: #1d4ed8;
-  transform: translateY(-2px);
-}
-
-/* Klick-Effekt */
-a:active {
-  transform: translateY(0);
-}
-
-#ticket-form button[type="submit"] {
-  padding: 12px 22px;
-  margin-top: 15px;
-  background-color: #6b9b78;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-/* Hover */
-#ticket-form button[type="submit"]:hover {
-  background-color: #568663;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(70, 120, 85, 0.2);
-}
-
-/* Klick */
-#ticket-form button[type="submit"]:active {
-  transform: scale(0.97);
-}
-
-a[href="support.html"] {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 10px 18px;
-  background-color: #e8f0e9;
-  color: #527b5c;
-  border: 1px solid #cbdccc;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-/* Hover */
-a[href="support.html"]:hover {
-  background-color: #6b9b78;
-  color: white;
-  border-color: #6b9b78;
-  transform: translateY(-2px);
-}
-
-/* Klick */
-a[href="support.html"]:active {
-  transform: scale(0.97);
-}
-
-.dark #ticket-form button[type="submit"] {
-  background-color: #527b5c;
-}
-
-.dark #ticket-form button[type="submit"]:hover {
-  background-color: #6b9b78;
-}
-
-.dark a[href="support.html"] {
->>>>>>> origin/main
   background-color: #293d30;
   color: #a8c9ae;
   border-color: #45634b;
@@ -417,8 +316,13 @@ a[href="support.html"]:active {
 body.dark a:hover {
   background-color: #527b5c;
   color: white;
-<<<<<<< HEAD
   border-color: #527b5c;
+}
+
+/* Support-Kontakt */
+
+body.dark .support-data {
+  color: #eee;
 }
 
 /* =========================
@@ -444,7 +348,8 @@ body.dark a:hover {
     padding: 0.5rem;
     font-size: 14px;
   }
-=======
->>>>>>> origin/main
->>>>>>> origin/main
+
+  .support-data {
+    padding: 0 1rem;
+  }
 }
