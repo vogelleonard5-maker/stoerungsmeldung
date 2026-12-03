@@ -1,3 +1,4 @@
+
 const form = document.querySelector("#ticket-form");
 const fields = document.querySelectorAll("#ticket-form input, #ticket-form textarea");
 const erfolgsBox = document.getElementById('erfolgsBox');
@@ -5,31 +6,31 @@ const meldung = document.getElementById('ErfolgsMeldung');
 const tbody = document.getElementById('ticket-liste');
 const btn = document.getElementById('theme-toggle');
 const body = document.body;
-let timerid;
 
-// 1. Hilfsfunktion zum Erstellen einer Tabellenzeile
+let timerid;
+let tickets = [];
+
+// Tabellenzeile erstellen
 function zeileInTabelleEinfuegen(ticket) {
   const zeile = document.createElement('tr');
+
   [ticket.ort, ticket.raum, ticket.problem, ticket.status].forEach(text => {
     const zelle = document.createElement('td');
     zelle.textContent = text;
     zeile.appendChild(zelle);
   });
+
   tbody.appendChild(zeile);
 }
 
-// 2. Gespeicherte Tickets beim Start laden und in die Tabelle schreiben
-let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
-tickets.forEach(ticket => {
-  zeileInTabelleEinfuegen(ticket);
-});
-
+// Eingaben überprüfen
 fields.forEach(feld => {
   feld.addEventListener('input', () => {
     feld.setCustomValidity('');
   });
 });
 
+// Formular absenden
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -41,7 +42,7 @@ form.addEventListener("submit", (event) => {
     }
   }
 
-  // 3. Ticket-Objekt aus den Werten erstellen (VOR form.reset!)
+  // Ticket erstellen
   const neuesTicket = {
     ort: document.getElementById('ort').value.trim(),
     raum: document.getElementById('room').value.trim(),
@@ -49,29 +50,30 @@ form.addEventListener("submit", (event) => {
     status: 'Offen'
   };
 
-  // 4. In Tabelle anzeigen und im localStorage speichern
-  zeileInTabelleEinfuegen(neuesTicket);
+  // Ticket zur Tabelle hinzufügen
   tickets.push(neuesTicket);
-  localStorage.setItem("tickets", JSON.stringify(tickets)); // Ohne .clear()!
+  zeileInTabelleEinfuegen(neuesTicket);
 
-  // 5. Formular leeren und Erfolgsmeldung anzeigen
+  // Formular zurücksetzen
   form.reset();
-  meldung.textContent = "Vielen Dank! Deine Störung wurde erfolgreich gemeldet.\nOrt: " + neuesTicket['ort'] + "\nRaum: " + neuesTicket['raum'] + "\nProblem: " + neuesTicket['problem'];
+
+  // Erfolgsmeldung
+  meldung.textContent =
+    "Vielen Dank! Deine Störung wurde erfolgreich gemeldet.\n" +
+    "Ort: " + neuesTicket.ort +
+    "\nRaum: " + neuesTicket.raum +
+    "\nProblem: " + neuesTicket.problem;
+
   erfolgsBox.style.display = "block";
 
   clearTimeout(timerid);
+
   timerid = setTimeout(() => {
     erfolgsBox.style.display = "none";
-  }, 3000);
+  }, 10000);
 });
 
-// Dark-Mode Steuerung
-if (localStorage.getItem('theme') === 'dark') {
-  body.classList.add('dark');
-}
-
+// Dark Mode
 btn.addEventListener('click', () => {
   body.classList.toggle('dark');
-  const isDark = body.classList.contains('dark');
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
 });

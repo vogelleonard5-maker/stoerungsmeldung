@@ -180,3 +180,26 @@ body.dark #tickets td:nth-child(4) {
 body.dark #theme-toggle {
   background: white;
 }
+
+a {
+   display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+a:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Klick-Effekt */
+a:active {
+  transform: translateY(0);
+}
