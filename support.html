@@ -5,18 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ticket-Übersicht</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="responsive.css">
-  <!-- NEU (1.5, Idee aus GitHub-Commit f2812a7): nutzt dieselben Bausteine wie index.html -->
-  <script src="js/felder.js" defer></script>
-  <script src="js/speicher.js" defer></script>
-  <script src="js/tabelle.js" defer></script>
-  <script src="js/theme.js" defer></script>
-  <script src="js/support.js" defer></script>
+  <script src="support.js" defer></script>
 </head>
 <body>
-  <!-- NEU: class="uebersicht" sorgt in responsive.css für volle Breite ohne Formular -->
-  <main class="uebersicht">
-    <button id="theme-toggle" aria-label="Dark Mode umschalten" title="Dark Mode umschalten"></button>
+  <main>
+    <button id="theme-toggle"></button>
 
     <h1>Ticket-Übersicht</h1>
     <p>Hier findest du alle erfassten WLAN-Störungen.</p>
@@ -24,15 +17,18 @@
     <div id="tickets">
       <table>
         <thead>
-          <!-- Überschriften kommen aus js/felder.js -->
-          <tr id="ticket-kopf"></tr>
+          <tr>
+            <th>Ort</th>
+            <th>Raum</th>
+            <th>Problem</th>
+            <th>Status</th>
+          </tr>
         </thead>
         <tbody id="ticket-liste">
         </tbody>
       </table>
     </div>
-
-    <a href="index.html">Zurück zur Störungsmeldung</a>
+        <a href="index.html">Zurück zur Störungsmeldung</a>
   </main>
 </body>
 </html>
