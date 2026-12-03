@@ -56,6 +56,14 @@ form.addEventListener("submit", (event) => {
 
   // Formular zurücksetzen
   form.reset();
+<<<<<<< HEAD
+  meldung.textContent = "Vielen Dank! Deine Störung wurde erfolgreich gemeldet.\nOrt: " + 
+    neuesTicket['ort'] + 
+    "\nRaum: " + 
+    neuesTicket['raum'] + 
+    "\nProblem: " + 
+    neuesTicket['problem'];
+=======
 
   // Erfolgsmeldung
   meldung.textContent =
@@ -64,13 +72,18 @@ form.addEventListener("submit", (event) => {
     "\nRaum: " + neuesTicket.raum +
     "\nProblem: " + neuesTicket.problem;
 
+>>>>>>> origin/main
   erfolgsBox.style.display = "block";
 
   clearTimeout(timerid);
 
   timerid = setTimeout(() => {
     erfolgsBox.style.display = "none";
+<<<<<<< HEAD
+  }, 5000);
+=======
   }, 10000);
+>>>>>>> origin/main
 });
 
 // Dark Mode
