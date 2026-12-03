@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WLAN-Störung melden</title>
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <!-- NEU (1.4): Anpassungen für Handy, Tablet und Desktop, immer NACH style.css -->
+  <link rel="stylesheet" href="responsive.css">
+  <!-- Bausteine: Reihenfolge beachten, app.js immer zuletzt -->
+  <script src="js/felder.js" defer></script>
+  <script src="js/speicher.js" defer></script>
+  <script src="js/tabelle.js" defer></script>
+  <script src="js/meldung.js" defer></script>
+  <script src="js/formular.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <main>
-    <button id="theme-toggle"></button>
+    <!-- GEÄNDERT (aus GitHub, Commit f3a3448): Text entfernt, Button ist jetzt ein runder Schalter oben rechts -->
+    <!-- NEU: aria-label, damit der Button ohne Text trotzdem einen Namen hat -->
+    <button id="theme-toggle" aria-label="Dark Mode umschalten" title="Dark Mode umschalten"></button>
     <h1>WLAN-Störung melden</h1>
     <p>Übung: Erfundenen Ort und Fehlertext eingeben. Keine Tickets werden verschickt.</p>
 
@@ -41,17 +52,15 @@
     <div id="tickets">
       <table>
         <thead>
-          <tr>
-            <th>Ort</th>
-            <th>Raum</th>
-            <th>Problem</th>
-            <th>Status</th>
-          </tr>
+          <!-- Überschriften kommen aus js/felder.js -->
+          <tr id="ticket-kopf"></tr>
         </thead>
         <tbody id="ticket-liste">
         </tbody>
       </table>
     </div>
+
+    <!-- NEU (aus GitHub, Commit f2812a7): Link zur Ticket-Übersicht -->
     <a href="support.html">Ticket-Übersicht</a>
   </main>
 </body>

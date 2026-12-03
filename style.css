@@ -169,6 +169,7 @@ body.dark #tickets td:nth-child(4) {
   color: #7cc4ae;
 }
 
+/* NEU (aus GitHub, Commit f3a3448): Dark-Mode-Button als runder Schalter oben rechts */
 #theme-toggle {
   position: absolute;
   right: 20px;
@@ -181,8 +182,9 @@ body.dark #theme-toggle {
   background: white;
 }
 
+/* NEU (aus GitHub, Commit f2812a7): Links als Buttons, z. B. zur Ticket-Übersicht */
 a {
-   display: inline-block;
+  display: inline-block;
   margin-top: 20px;
   padding: 12px 22px;
   background-color: #2563eb;
@@ -202,4 +204,9 @@ a:hover {
 /* Klick-Effekt */
 a:active {
   transform: translateY(0);
+}
+
+/* NEU (zu Commit 143f52a): Zeilenumbrüche in der Erfolgsmeldung anzeigen */
+#ErfolgsMeldung {
+  white-space: pre-line;
 }
