@@ -69,6 +69,7 @@ button {
   border-radius: 5px;
   max-width: 32rem;
   padding-left: 10px; 
+  white-space: pre-line;
 }
 
 /* --- Dark Mode Grundfarben (body.dark) --- */
@@ -179,4 +180,16 @@ body.dark #tickets td:nth-child(4) {
 
 body.dark #theme-toggle {
   background: white;
+}
+.support-data {
+  position: absolute;
+  top: 10px;
+  text-align: left;
+  line-height: 1.5;
+}
+.support-title {
+  text-decoration: underline;
+}
+.support-data p {
+  margin: 4px 0 0 0;
 }

@@ -56,13 +56,18 @@ form.addEventListener("submit", (event) => {
 
   // 5. Formular leeren und Erfolgsmeldung anzeigen
   form.reset();
-  meldung.textContent = "Vielen Dank! Deine Störung wurde erfolgreich gemeldet.\nOrt: " + neuesTicket['ort'] + "\nRaum: " + neuesTicket['raum'] + "\nProblem: " + neuesTicket['problem'];
+  meldung.textContent = "Vielen Dank! Deine Störung wurde erfolgreich gemeldet.\nOrt: " + 
+    neuesTicket['ort'] + 
+    "\nRaum: " + 
+    neuesTicket['raum'] + 
+    "\nProblem: " + 
+    neuesTicket['problem'];
   erfolgsBox.style.display = "block";
 
   clearTimeout(timerid);
   timerid = setTimeout(() => {
     erfolgsBox.style.display = "none";
-  }, 3000);
+  }, 5000);
 });
 
 // Dark-Mode Steuerung
